@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration form | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html" aria-current=page>Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="bootstrap.html">Bootstrap overview</a></p>
+<h1>Registration form</h1>
+<p>Choose a module, enter a sample name and register. Try resetting the form.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Registration form output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/bootstrap.min.css&quot;&gt;
+&lt;form&gt;
+  &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
+  &lt;input id=&quot;name&quot; class=&quot;form-control mb-2&quot; required&gt;
+  &lt;label for=&quot;module&quot;&gt;Module&lt;/label&gt;
+  &lt;select class=&quot;form-select mb-2&quot; id=&quot;module&quot;&gt;
+    &lt;option&gt;Full Stack Development&lt;/option&gt;
+    &lt;option&gt;Emerging Technology&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button class=&quot;btn btn-success&quot;&gt;Register&lt;/button&gt;
+  &lt;button type=&quot;reset&quot; class=&quot;btn btn-outline-secondary&quot;&gt;Clear&lt;/button&gt;
+&lt;/form&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+const form = document.querySelector(&#x27;form&#x27;);
+const result = document.querySelector(&#x27;p&#x27;);
+form.onsubmit = function(event) {
+  event.preventDefault();
+  result.textContent = form.elements[0].value + &#x27; chose &#x27; + form.elements[1].value;
+};
+form.onreset = function() { result.textContent = &#x27;&#x27;; };
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>Bootstrap styles the fields and buttons. HTML checks the required field and JavaScript displays the choice.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

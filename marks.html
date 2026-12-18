@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student marksheet | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html" aria-current=page>HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="html.html">HTML overview</a></p>
+<h1>Student marksheet</h1>
+<p>Edit a sample score and run the table again.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Student marksheet output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;table&gt;
+  &lt;caption&gt;Practice marks for Avinab Jha&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;Module&lt;/th&gt;&lt;th colspan=&quot;2&quot;&gt;Assessment&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;Topic&lt;/th&gt;&lt;th&gt;Mark&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;CET138&lt;/th&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;16/20&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;17/20&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>The module heading spans two rows with rowspan. The assessment heading spans two columns with colspan. Table headers describe the cells underneath.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

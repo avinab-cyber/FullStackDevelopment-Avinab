@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop form | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html" aria-current=page>HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="html.html">HTML overview</a></p>
+<h1>Workshop form</h1>
+<p>Try an empty form, then enter a valid sample email and choose a session.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Workshop form output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;form&gt;
+  &lt;label&gt;Email &lt;input type=&quot;email&quot; required&gt;&lt;/label&gt;
+  &lt;label&gt;Topic &lt;select&gt;&lt;option&gt;HTML&lt;/option&gt;&lt;option&gt;CSS&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Choose a session&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;slot&quot; required&gt; Morning&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;slot&quot;&gt; Afternoon&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt; Send me notes&lt;/label&gt;
+  &lt;button&gt;Check form&lt;/button&gt;
+&lt;/form&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+document.querySelector(&#x27;form&#x27;).onsubmit = function(event) {
+  event.preventDefault();
+  document.querySelector(&#x27;p&#x27;).textContent = &#x27;All required fields are valid.&#x27;;
+};
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>The browser checks required fields and email format. Radio buttons with the same name allow one choice. A short script displays the result locally.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

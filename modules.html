@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive module grid | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html" aria-current=page>Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="bootstrap.html">Bootstrap overview</a></p>
+<h1>Responsive module grid</h1>
+<p>Resize the window to see my three modules stack on a small screen.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Responsive module grid output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/bootstrap.min.css&quot;&gt;
+&lt;div class=&quot;container-fluid&quot;&gt;
+  &lt;div class=&quot;row g-2&quot;&gt;
+    &lt;div class=&quot;col-12 col-md-4&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;Specialist Project&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;col-12 col-md-4&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;Full Stack Development&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;col-12 col-md-4&quot;&gt;&lt;div class=&quot;card p-3&quot;&gt;Emerging Technology&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>Each module takes 12 columns by default. From 768 pixels it takes four, so all three fit in one row.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

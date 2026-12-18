@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student registration | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html" aria-current=page>Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="full-stack.html">Full Stack overview</a></p>
+<h1>Student registration</h1>
+<p>Register a student, try a repeated email, then search, edit or delete a record. Use sample details.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Student registration output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;form&gt;
+  &lt;label&gt;Name &lt;input name=&quot;student&quot; required pattern=&quot;.*\S.*&quot; maxlength=&quot;40&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Email &lt;input name=&quot;email&quot; type=&quot;email&quot; required maxlength=&quot;80&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Workshop &lt;select name=&quot;course&quot;&gt;&lt;option&gt;HTML&lt;/option&gt;&lt;option&gt;CSS&lt;/option&gt;&lt;option&gt;JavaScript&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;button id=&quot;save&quot;&gt;Register&lt;/button&gt;
+  &lt;button id=&quot;cancel&quot; type=&quot;reset&quot; hidden&gt;Cancel edit&lt;/button&gt;
+&lt;/form&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;label&gt;Search by name, ID or email &lt;input type=&quot;search&quot;&gt;&lt;/label&gt;
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Student&lt;/th&gt;&lt;th&gt;Workshop&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;script&gt;
+const form = document.querySelector(&#x27;form&#x27;);
+const fields = form.elements;
+const message = document.querySelector(&#x27;p&#x27;);
+const search = document.querySelector(&#x27;[type=search]&#x27;);
+const rows = document.querySelector(&#x27;tbody&#x27;);
+const records = [];
+let editing = null;
+let nextId = 101;
+
+function showRecords() {
+  rows.replaceChildren();
+  for (const record of records) {
+    const details = [record.id, record.name, record.email].join(&#x27; &#x27;);
+    if (!details.toLowerCase().includes(search.value.trim().toLowerCase())) continue;
+    const row = rows.insertRow();
+    row.insertCell().textContent = record.id;
+    const person = row.insertCell();
+    person.append(record.name, document.createElement(&#x27;br&#x27;), record.email);
+    row.insertCell().textContent = record.course;
+    const edit = document.createElement(&#x27;button&#x27;);
+    edit.textContent = &#x27;Edit&#x27;;
+    edit.onclick = function() {
+      editing = record;
+      fields.student.value = record.name;
+      fields.email.value = record.email;
+      fields.course.value = record.course;
+      fields.save.textContent = &#x27;Save changes&#x27;;
+      fields.cancel.hidden = false;
+      message.textContent = &#x27;Editing record &#x27; + record.id;
+      fields.student.focus();
+    };
+    const remove = document.createElement(&#x27;button&#x27;);
+    remove.textContent = &#x27;Delete&#x27;;
+    remove.onclick = function() {
+      if (editing === record) form.reset();
+      records.splice(records.indexOf(record), 1);
+      message.textContent = &#x27;Deleted record &#x27; + record.id;
+      showRecords();
+    };
+    row.insertCell().append(edit, &#x27; &#x27;, remove);
+  }
+  if (!rows.children.length) {
+    const cell = rows.insertRow().insertCell();
+    cell.colSpan = 4;
+    cell.textContent = records.length ? &#x27;No matching records.&#x27; : &#x27;No registrations yet.&#x27;;
+  }
+}
+form.onreset = function() {
+  editing = null;
+  fields.save.textContent = &#x27;Register&#x27;;
+  fields.cancel.hidden = true;
+  message.textContent = &#x27;&#x27;;
+};
+form.onsubmit = function(event) {
+  event.preventDefault();
+  const email = fields.email.value.toLowerCase();
+  if (records.some(record =&gt; record !== editing &amp;&amp; record.email === email)) {
+    message.textContent = &#x27;Email already registered.&#x27;;
+    return;
+  }
+  const record = editing || {id: nextId++};
+  record.name = fields.student.value.trim();
+  record.email = email;
+  record.course = fields.course.value;
+  if (!editing) records.push(record);
+  form.reset();
+  search.value = &#x27;&#x27;;
+  message.textContent = &#x27;Saved record &#x27; + record.id;
+  showRecords();
+};
+search.oninput = showRecords;
+showRecords();
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>The form creates a record. The search reads it, Edit updates it and Delete removes it. All actions use one list in memory. A real server would validate each request and save changes in a database.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

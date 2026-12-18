@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stationery shopping cart | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html" aria-current=page>Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="full-stack.html">Full Stack overview</a></p>
+<h1>Stationery shopping cart</h1>
+<p>Add stationery, change a quantity and remove an item. Watch the total in Nepalese rupees.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Stationery shopping cart output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;div id=&quot;products&quot;&gt;&lt;/div&gt;
+&lt;h2&gt;My cart&lt;/h2&gt;
+&lt;div id=&quot;cart&quot;&gt;&lt;/div&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+const products = [
+  {name:&#x27;Notebook&#x27;, price:100, quantity:0},
+  {name:&#x27;Pen&#x27;, price:20, quantity:0}
+];
+function display() {
+  const cart = document.querySelector(&#x27;#cart&#x27;);
+  cart.replaceChildren();
+  let total = 0;
+  for (const product of products) {
+    if (!product.quantity) continue;
+    total += product.price * product.quantity;
+    const label = document.createElement(&#x27;label&#x27;);
+    const quantity = document.createElement(&#x27;input&#x27;);
+    quantity.type = &#x27;number&#x27;;
+    quantity.min = 1;
+    quantity.max = 99;
+    quantity.required = true;
+    quantity.value = product.quantity;
+    quantity.onchange = function() {
+      if (quantity.validity.valid) product.quantity = quantity.valueAsNumber;
+      display();
+    };
+    const remove = document.createElement(&#x27;button&#x27;);
+    remove.textContent = &#x27;Remove &#x27; + product.name;
+    remove.onclick = function() {
+      product.quantity = 0;
+      display();
+    };
+    label.append(product.name + &#x27; quantity &#x27;, quantity);
+    cart.append(label, remove);
+  }
+  document.querySelector(&#x27;p&#x27;).textContent = &#x27;Total NPR &#x27; + total;
+}
+for (const product of products) {
+  const add = document.createElement(&#x27;button&#x27;);
+  add.textContent = &#x27;Add &#x27; + product.name + &#x27; · NPR &#x27; + product.price;
+  add.onclick = function() {
+    product.quantity = Math.min(99, product.quantity + 1);
+    display();
+  };
+  document.querySelector(&#x27;#products&#x27;).append(add, &#x27; &#x27;);
+}
+display();
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>The page keeps quantities in a list and multiplies each by the unit price. An online shop would check stock and recalculate prices on the server before accepting an order.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

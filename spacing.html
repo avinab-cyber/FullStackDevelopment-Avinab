@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore the box model | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html" aria-current=page>CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="css.html">CSS overview</a></p>
+<h1>Explore the box model</h1>
+<p>Move the two sliders and watch the space inside and outside the border.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Explore the box model output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;label&gt;Padding &lt;input type=&quot;range&quot; value=&quot;12&quot; max=&quot;32&quot; id=&quot;padding&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Margin &lt;input type=&quot;range&quot; value=&quot;8&quot; max=&quot;32&quot; id=&quot;margin&quot;&gt;&lt;/label&gt;
+&lt;div style=&quot;background:#daf1de; display:flow-root&quot;&gt;
+  &lt;div id=&quot;box&quot; style=&quot;border:2px solid #235347; background:white&quot;&gt;
+    CET138 study notes
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const box = document.querySelector(&#x27;#box&#x27;);
+document.querySelectorAll(&#x27;input&#x27;).forEach(function(slider) {
+  function resize() {
+    box.style[slider.id] = slider.value + &#x27;px&#x27;;
+  }
+  slider.oninput = resize;
+  resize();
+});
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>Padding moves the text away from its border. Margin separates the bordered box from its surroundings. JavaScript updates the two CSS properties.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

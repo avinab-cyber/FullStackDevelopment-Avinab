@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My student profile | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html" aria-current=page>CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="css.html">CSS overview</a></p>
+<h1>My student profile</h1>
+<p>Switch between one, two and three columns to rearrange my details.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="My student profile output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;style&gt;
+.profile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.profile div { display:flex; flex-direction:column; background: #daf1de; padding: 12px; }
+@media (max-width: 480px) { .profile { grid-template-columns: 1fr; } }
+&lt;/style&gt;
+&lt;label&gt;Columns
+  &lt;select&gt;&lt;option&gt;1&lt;/option&gt;&lt;option selected&gt;2&lt;/option&gt;&lt;option&gt;3&lt;/option&gt;&lt;/select&gt;
+&lt;/label&gt;
+&lt;div class=&quot;profile&quot;&gt;
+  &lt;div&gt;&lt;b&gt;Name&lt;/b&gt;Avinab Jha&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;University&lt;/b&gt;University of Sunderland&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;College&lt;/b&gt;ISMT College, Nepal&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;Semester&lt;/b&gt;Second&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;Course&lt;/b&gt;BSc (Hons) Cybersecurity and Digital Forensics&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;Module&lt;/b&gt;CET138 Full Stack Development&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+if (window.innerWidth &lt;= 480) document.querySelector(&#x27;select&#x27;).value = &#x27;1&#x27;;
+document.querySelector(&#x27;select&#x27;).onchange = function() {
+  const grid = document.querySelector(&#x27;.profile&#x27;);
+  grid.style.gridTemplateColumns = &#x27;repeat(&#x27; + this.value + &#x27;, minmax(0, 1fr))&#x27;;
+};
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>I used CSS Grid to organise six pieces of information. The repeat function creates equal columns and gap sets the space between them.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

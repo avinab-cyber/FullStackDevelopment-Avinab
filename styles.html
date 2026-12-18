@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare three ways to style text | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html" aria-current=page>CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="css.html">CSS overview</a></p>
+<h1>Compare three ways to style text</h1>
+<p>Change the inline colour and internal font size. Compare the three versions of the same notice.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Compare three ways to style text output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/notice.css&quot;&gt;
+&lt;style&gt;
+.internal { font-size: 20px; color: #235347; }
+&lt;/style&gt;
+&lt;b&gt;Inline&lt;/b&gt;
+&lt;p style=&quot;color: darkgreen&quot;&gt;Study group · Friday at 2 pm&lt;/p&gt;
+&lt;b&gt;Internal&lt;/b&gt;
+&lt;p class=&quot;internal&quot;&gt;Study group · Friday at 2 pm&lt;/p&gt;
+&lt;b&gt;External&lt;/b&gt;
+&lt;p class=&quot;external&quot;&gt;Study group · Friday at 2 pm&lt;/p&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>The first line uses a style attribute. The second uses a class defined in the style block. The third uses the linked notice.css file, which sets a green background and a left border.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

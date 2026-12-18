@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study checklist | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html" aria-current=page>JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="javascript.html">JavaScript overview</a></p>
+<h1>Study checklist</h1>
+<p>Add a study task. Tick it when complete or remove it from the list.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Study checklist output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;form&gt;
+  &lt;label&gt;Task &lt;input required maxlength=&quot;60&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Add task&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul&gt;&lt;/ul&gt;
+&lt;script&gt;
+const tasks = [];
+const list = document.querySelector(&#x27;ul&#x27;);
+function display() {
+  list.replaceChildren();
+  tasks.forEach(function(task, index) {
+    const row = document.createElement(&#x27;li&#x27;);
+    const button = document.createElement(&#x27;button&#x27;);
+    const label = document.createElement(&#x27;label&#x27;);
+    const tick = document.createElement(&#x27;input&#x27;);
+    tick.type = &#x27;checkbox&#x27;;
+    tick.checked = task.done;
+    tick.onchange = function() { task.done = tick.checked; };
+    label.append(tick, &#x27; &#x27;, task.title);
+    button.textContent = &#x27;Remove&#x27;;
+    button.onclick = function() {
+      tasks.splice(index, 1);
+      display();
+    };
+    row.append(label, button);
+    list.append(row);
+  });
+}
+document.querySelector(&#x27;form&#x27;).onsubmit = function(event) {
+  event.preventDefault();
+  const text = this.elements[0].value.trim();
+  if (text) tasks.push({title: text, done: false});
+  this.reset();
+  display();
+};
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>An array holds the tasks. After every change the display function rebuilds the list using DOM elements.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

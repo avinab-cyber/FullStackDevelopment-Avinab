@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive navigation | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html">Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html" aria-current=page>Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="bootstrap.html">Bootstrap overview</a></p>
+<h1>Responsive navigation</h1>
+<p>Choose a narrow or wide preview. Open the mobile menu and select a topic.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Responsive navigation output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/bootstrap.min.css&quot;&gt;
+&lt;button class=&quot;btn btn-outline-success&quot; id=&quot;narrow&quot;&gt;Narrow&lt;/button&gt;
+&lt;button class=&quot;btn btn-outline-success&quot; id=&quot;wide&quot;&gt;Wide&lt;/button&gt;
+&lt;nav class=&quot;navbar navbar-expand-md bg-light mt-2 px-2&quot;&gt;
+  &lt;span class=&quot;navbar-brand&quot;&gt;CET138&lt;/span&gt;
+  &lt;button class=&quot;navbar-toggler&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;links&quot;&gt;Menu&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;links&quot;&gt;
+    &lt;div class=&quot;navbar-nav&quot;&gt;
+      &lt;button class=&quot;nav-link&quot;&gt;HTML&lt;/button&gt;
+      &lt;button class=&quot;nav-link&quot;&gt;CSS&lt;/button&gt;
+      &lt;div class=&quot;dropdown&quot;&gt;
+        &lt;button class=&quot;nav-link dropdown-toggle&quot; id=&quot;more&quot; aria-expanded=&quot;false&quot;&gt;More&lt;/button&gt;
+        &lt;div class=&quot;dropdown-menu position-static&quot;&gt;
+          &lt;button class=&quot;dropdown-item&quot;&gt;JavaScript&lt;/button&gt;
+          &lt;button class=&quot;dropdown-item&quot;&gt;Bootstrap&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+&lt;p role=&quot;status&quot;&gt;Choose a topic.&lt;/p&gt;
+&lt;script&gt;
+const bar = document.querySelector(&#x27;nav&#x27;);
+const links = document.querySelector(&#x27;#links&#x27;);
+const toggle = document.querySelector(&#x27;.navbar-toggler&#x27;);
+const more = document.querySelector(&#x27;#more&#x27;);
+const menu = document.querySelector(&#x27;.dropdown-menu&#x27;);
+more.onclick = function() {
+  const open = menu.classList.toggle(&#x27;show&#x27;);
+  more.setAttribute(&#x27;aria-expanded&#x27;, String(open));
+};
+function expand(open) {
+  menu.classList.remove(&#x27;show&#x27;);
+  more.setAttribute(&#x27;aria-expanded&#x27;, &#x27;false&#x27;);
+  links.classList.toggle(&#x27;show&#x27;, open);
+  toggle.setAttribute(&#x27;aria-expanded&#x27;, String(open));
+}
+toggle.onclick = function() { expand(!links.classList.contains(&#x27;show&#x27;)); };
+document.querySelector(&#x27;#narrow&#x27;).onclick = function() {
+  bar.className = &#x27;navbar bg-light mt-2 px-2&#x27;;
+  bar.style.maxWidth = &#x27;320px&#x27;;
+  expand(false);
+};
+document.querySelector(&#x27;#wide&#x27;).onclick = function() {
+  bar.className = &#x27;navbar navbar-expand bg-light mt-2 px-2&#x27;;
+  bar.style.maxWidth = &#x27;100%&#x27;;
+  expand(false);
+};
+for (const link of document.querySelectorAll(&#x27;.nav-link:not(#more), .dropdown-item&#x27;)) {
+  link.onclick = function() {
+    document.querySelector(&#x27;p&#x27;).textContent = &#x27;Selected &#x27; + link.textContent;
+    expand(false);
+  };
+}
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>Bootstrap’s navbar and collapse classes provide the layout. A short script switches between expanded and collapsed views and updates the selected module.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>

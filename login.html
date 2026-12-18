@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice login | CET138</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/resources.js"></script>
+  <script defer src="assets/run.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Avinab Jha</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="full-stack.html" aria-current=page>Full Stack</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="bootstrap.html">Bootstrap</a>
+<a href="javascript.html">JavaScript</a>
+<a href="about.html">About Me</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+<p class="back"><a href="full-stack.html">Full Stack overview</a></p>
+<h1>Practice login</h1>
+<p>Use the sample credentials, try an incorrect password, then sign out.</p>
+<section class="paper">
+  <div class="controls"><button id="run">Run example</button><button id="reset">Reset</button></div>
+  <iframe title="Practice login output" sandbox="allow-scripts allow-forms" id="output" hidden></iframe>
+  <details class="source"><summary>View and edit code</summary>
+    <textarea aria-label="Example code" spellcheck="false" rows="14">&lt;form&gt;
+  &lt;p&gt;Practice account · student / demo123&lt;/p&gt;
+  &lt;label&gt;Username &lt;input name=&quot;user&quot; required autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;pass&quot; required autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Sign in&lt;/button&gt;
+&lt;/form&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;button hidden id=&quot;logout&quot;&gt;Sign out&lt;/button&gt;
+&lt;script&gt;
+const form = document.querySelector(&#x27;form&#x27;);
+const logout = document.querySelector(&#x27;#logout&#x27;);
+const statusText = document.querySelector(&#x27;[role=status]&#x27;);
+form.onsubmit = function(event) {
+  event.preventDefault();
+  if (form.elements.user.value === &#x27;student&#x27; &amp;&amp; form.elements.pass.value === &#x27;demo123&#x27;) {
+    form.hidden = true;
+    logout.hidden = false;
+    statusText.textContent = &#x27;Welcome, student.&#x27;;
+  } else {
+    statusText.textContent = &#x27;Check the username and password.&#x27;;
+  }
+  form.elements.pass.value = &#x27;&#x27;;
+};
+logout.onclick = function() {
+  form.reset();
+  form.hidden = false;
+  logout.hidden = true;
+  statusText.textContent = &#x27;Signed out.&#x27;;
+};
+&lt;/script&gt;</textarea>
+  </details>
+</section>
+<section class="paper"><h2>How it works</h2><p>This browser simulation compares two values and changes the visible page. Real authentication requires server-side password verification and a session. The sample credentials are public.</p></section>
+</main>
+<footer class="wrap site-footer">Avinab Jha · ISMT College · Semester 2</footer>
+</body>
+</html>
